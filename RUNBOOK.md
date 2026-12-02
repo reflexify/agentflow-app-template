@@ -12,7 +12,7 @@ You need these people:
 - **Person A and person B.** Two accounts in the same organization. Each has an AgentFlow seat and has signed in to AgentFlow's own web app at least once. AgentFlow never creates an account for someone who arrives through an app. A person who has never signed in to AgentFlow itself is refused with `USER_NOT_PROJECTED`. For person B, that refusal would hide the one step 6 checks.
 - **A suite admin or Reflexify staff**, for step 2 at the identity provider.
 - **An AgentFlow admin in that organization**, for steps 3 and 4. They need the `integration.admin` permission, which the `admin` role has. Person A can be this admin.
-- **An operator of the deployment**, for step 1: only they can set AgentFlow's `APP_ACCESS_ENABLED`.
+- **An operator of the deployment**, for step 1, only if the deployment turned AgentFlow's `APP_ACCESS_ENABLED` off: only they can turn it back on.
 
 You also need Node 22.9 or later, and pnpm.
 
@@ -57,7 +57,7 @@ An admin approves the install at the link `deploy` prints. The guide's page on c
 
 ## 1. AgentFlow
 
-AgentFlow must run with `APP_ACCESS_ENABLED=true`, in OIDC mode, against the provider that step 2 uses. The flag defaults to off, and while it is off AgentFlow refuses every app's token. Ask the operator of your deployment to set it. AgentFlow's REST resource, `API_RESOURCE_URI`, defaults to `{HTTP_PUBLIC_BASE}/api/v1/rest`, which is `http://localhost:8080/api/v1/rest` on a local AgentFlow that sets no `HTTP_PUBLIC_BASE`.
+AgentFlow must run with app access on, in OIDC mode, against the provider that step 2 uses. `APP_ACCESS_ENABLED` is on when unset; a deployment that sets it to `false` refuses every app's token, and then you ask its operator to turn it back on. AgentFlow's REST resource, `API_RESOURCE_URI`, defaults to `{HTTP_PUBLIC_BASE}/api/v1/rest`, which is `http://localhost:8080/api/v1/rest` on a local AgentFlow that sets no `HTTP_PUBLIC_BASE`.
 
 Steps 3 and 4 need AgentFlow's web app, and you sign in to it at least once as each person.
 
