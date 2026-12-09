@@ -18,7 +18,7 @@ These commands run in the project's folder, after `pnpm install`:
 |---|---|
 | `pnpm build` | Writes `package/` from `config/`. |
 | `pnpm check` | Checks that the committed `package/` is what `config/` builds, and changes nothing. |
-| `pnpm test` | The Vitest tests, if the project has any, then `pnpm check`. |
+| `pnpm test` | The Vitest tests, then `pnpm check`. A project with no tests has no Vitest, and its `pnpm test` is `pnpm check` alone until you add them. |
 | `pnpm exec agentflow-app keygen --key-id <id>` | Once per publisher: writes the signing key `keys/<id>.pem` and prints where it is and its key id. Never commit `keys/`. |
 | `pnpm seal` | Signs `package/` with the ed25519 key in `keys/` into `dist-app/acme-case-desk-<version>.afpkg`. Raise `version` in `config/package-manifest.json` for every release. |
 | `pnpm exec agentflow-app lint` | Sends `package/` to the AgentFlow at `AGENTFLOW_URL` and prints the problems it finds; it stores nothing. |

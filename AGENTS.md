@@ -37,7 +37,7 @@ GitHub) and are not installed into `node_modules`: clone it at the tag the `@ref
 - `pnpm check`: `agentflow-app build --check`: fails when the committed `package/` is not what `config/` builds.
   `pnpm check` compares package/ui with the module when package/ui exists (git ignores that folder; `pnpm build`
   writes it).
-- `pnpm test`: the Vitest tests, if the project has any, then the check.
+- `pnpm test`: the Vitest tests, then the check. A project with no tests has no Vitest, and its `pnpm test` is the check alone until you add them.
 - `pnpm typecheck`: TypeScript over the project's `.ts` and `.tsx` files.
 - `pnpm exec agentflow-app types`: TypeScript for the package's objects (`LogicalKey`, `EntityFields`,
   `WorkflowInputs`), from `package/`: run `pnpm build` first.
